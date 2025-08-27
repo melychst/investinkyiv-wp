@@ -1,0 +1,2675 @@
+@import '_general';
+@import '_global_wars';
+
+body {
+    font-family: "Lato";
+    font-size: 16px;
+    line-height: 28px;
+    font-weight: 400;
+    color: red;
+    header {
+        padding-top: 88px;
+        padding-bottom: 14px;
+        position: relative;
+        z-index: 5;
+        @include media($xl){
+            padding-top: 30px;
+            padding-bottom: 30px;
+        }
+        @include media($lg){
+            padding-top: 0px;
+            padding-bottom: 0px;
+        }
+        .columns {
+            display: grid;
+            position: relative;
+            width: 100%;
+            justify-content: space-between;
+            // grid-template-columns: 394px 1fr 260px;
+            grid-template-columns: 340px 260px;
+            @include media($xxl){
+                grid-template-columns: 294px 220px;
+            }
+            @include media($xl){
+                grid-template-columns: 200px 175px;
+            }
+            @include media($md){
+                grid-template-columns: 150px 150px;
+            }
+            .column {
+                position: relative;
+                z-index: 5;
+                &.column-center {
+                    position: absolute;
+                    width: 100%;
+                    padding: 0px 260px 0px 394px;
+                    z-index: 4;
+                    @include media($xxl){
+                        padding: 0px 220px 0px 294px;
+                    }
+                    @include media($xl){
+                        padding: 0px 175px 0px 200px;
+                    }
+                    @include media($lg){
+                        display: none;
+                    }
+                    .sub-columns {
+                        .columns {
+                            display: flex;
+                            flex-wrap: wrap;
+                            align-items: center;
+                            .column-left {
+                                width: 240px;
+                                @include media($xl){
+                                   width: 100%;
+                                }
+                            }
+                            .column-right {
+                                width: calc(100% - 240px);
+                                padding-left: 20px;
+                                font-size: 18px;
+                                line-height: 24px;
+                                text-align: left;
+                                @include media($xl){
+                                    width: 100%;
+                                    padding-left: 0px;
+                                    padding-top: 25px;
+                                 }
+                                @include media($lg){
+                                    width: 100%;
+                                 }
+                                p {
+                                    margin-bottom: 15px;
+                                }
+                                a {
+                                    color: #007CA2;
+                                    text-transform: capitalize;
+                                }
+                            }
+                        }
+                        .image-wrap {
+                            background-color: #95C6D5;
+                            width: 220px;
+                            border-radius: 20px 4px 20px 4px;
+                            padding: 20px 0px 20px;
+                            img {
+                                display: block;
+                                width: 100%;
+                                position: relative;
+                                left: 15px;
+                            }
+                        }
+                    }
+                }   
+                &.column-left {
+                    img {
+                        width: 100%;
+                    }
+                }           
+            }
+        }
+        .main-navigation {
+            margin-top: 26px;
+            text-align: right;
+            padding-right: 36px;
+            @include media($xxl){
+                margin-top: 10px;
+                padding-right: 15px;
+            }
+            li {
+                display: inline-block;
+                margin-right: 23px;
+                // padding-bottom: 25px;
+                @include media($xl){
+                    margin-right: 15px;
+                }
+                &:last-child {
+                    margin-right: 0px;
+                    
+                }
+                &.has-child {
+                    // cursor: pointer;
+                    &:hover {
+                        .sub-navigation {
+                            opacity: 1;
+                            overflow: visible;
+                            display: block;
+                            z-index: 1;
+                        }
+                    }
+                }
+                &.current-menu-item {
+                    >a {
+                        &::before {
+                            content: '';
+                            width: 100%;
+                        }
+                    }
+                }
+                a {
+                    display: block;
+                    font-size: 22px;
+                    line-height: 26px;
+                    color: #000000;
+                    text-transform: uppercase;
+                    position: relative;
+                    @include media($xxl){
+                        font-size: 18px;
+                        line-height: 22px;
+                    }
+                    &::before {
+                        content: '';
+                        width: 0px;
+                        height: 2px;
+                        position: absolute;
+                        left: 0px;
+                        bottom: -2px;
+                        background-color: #000000;
+                        transition: 0.2s
+                    }
+                    &:hover {
+                        &::before {
+                            width: 100%;
+                            transition: 0,2s;
+                        }
+                    }
+                }
+            }
+            .sub-navigation {
+                opacity: 0;
+                overflow: hidden;
+                position: absolute;
+                width: 100%;
+                left: 0px;
+                top: 50px;
+                padding: 112px 0px 0px;
+                z-index: -10;
+                display: none;
+                cursor: auto;
+                &::before {
+                    content: '';
+                    width: 100%;
+                    height: 10px;
+                    display: block;
+                    position: absolute;
+                    top: 102px;
+                    left: 0px;
+                    background: rgb(0,124,162);
+                    background: linear-gradient(90deg, rgba(0,124,162,1) 0%, rgba(0,124,162,1) 77%, rgba(40,86,100,1) 77%, rgba(40,86,100,1) 100%);
+                }
+                &::after {
+                    content: '';
+                    width: 100%;
+                    height: 10px;
+                    display: block;
+                    position: absolute;
+                    bottom: 0px;
+                    left: 0px;
+                    background: rgb(0,124,162);
+                    background: linear-gradient(90deg, rgba(0,124,162,1) 0%, rgba(0,124,162,1) 77%, rgba(40,86,100,1) 77%, rgba(40,86,100,1) 100%);
+                }
+                >.sub-columns {
+                    display: grid;
+                    grid-template-columns: 1fr 470px;
+                    justify-content: space-between;
+                    padding: 20px 0px 70px 0px;
+                    background-color: #ffffff;
+                    @include media($xl){
+                        grid-template-columns: 1fr 300px;
+                    }
+                    .column-navigation {
+                        display: grid;
+                        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+                        gap: 50px;
+                        text-align: left;
+                        padding-right: 50px;
+                        .current-menu-item {
+                            a {
+                                &::before {
+                                    content: '';
+                                    width: 100%;
+                                }
+                            }
+                        }
+                        .name {
+                            font-size: 28px;
+                            line-height: 128%;
+                            margin-bottom: 20px;
+                        }
+                    }
+                }
+            }
+        }
+        .column-right {
+            .primary-btn {
+                height: 76px;
+                display: flex;
+                letter-spacing: 0.05em;
+                font-weight: 600;
+                text-transform: uppercase;
+                @include media($xxl){
+                    height: 50px;
+                    font-size: 16px;
+                }
+                @include media($xl){
+                    font-size: 14px;
+                    padding: 0px 10px;
+                }
+            }
+            .phone-link {
+                margin-top: 30px;
+                font-size: 22px;
+                color: #5E5E5E;
+                text-align: right;
+                @include media($xxl){
+                    margin-top: 20px;
+                }
+                a {
+                    color: #5E5E5E;
+                    position: relative;
+                    @include media($xxl){
+                        font-size: 18px;
+                    }
+                    &::before {
+                        content: '';
+                        width: 0px;
+                        height: 2px;
+                        position: absolute;
+                        left: 0px;
+                        bottom: -2px;
+                        background-color: #5E5E5E;
+                        transition: 0.2s
+                    }
+                    &:hover {
+                        color: #000000;
+                        transition: 0,2s;
+                        &::before {
+                            // width: 100%;
+                            color: #000000;
+                            transition: 0,2s;
+                        }
+                    }
+                }
+            }
+            .burger-navigation {
+                display: none;
+                width: 35px;
+                height: 25px;
+                position: absolute;
+                right: 0px;
+                top: 17px;
+                cursor: pointer;
+                @include media($md){
+                    top: 10px;
+                }
+                &::before {
+                    content: '';
+                    width: 100%;
+                    height: 1px;
+                    background-color: #000000;
+                    position: absolute;
+                    top: 12px;
+                    left: 0px;
+                    transition: 0.1s;
+                }
+                &::after {
+                    content: '';
+                    width: 100%;
+                    height: 1px;
+                    background-color: #000000;
+                    position: absolute;
+                    bottom: 12px;
+                    left: 0px;
+                    transition: 0.1s;
+                }
+                span {
+                    display: block;
+                    width: 100%;
+                    height: 25px;
+                    border: #000000 solid;
+                    border-width: 1px 0px 1px 0px;
+                    position: absolute;
+                    top: 0px;
+                    left: 0px;
+                    transition: 0.2s;
+                }
+                &.active {
+                    span {
+                        opacity: 0;
+                        transition: 0.1s;
+                    }
+                    &::before {
+                        transform: rotate(45deg);
+                        transition: 0.3s;
+                    }
+                    &::after {
+                        transform: rotate(-45deg);
+                        transition: 0.3s;
+                    }
+                }
+                @include media($lg){
+                    display: block;
+                }
+            }
+            .btn-wrap {
+                @include media($lg){
+                    display: none;
+                }
+            }
+        }
+        .mobile-navigation {
+            display: none;
+            padding: 20px 0px 35px;
+            position: absolute;
+            width: 100%;
+            left: -100%;
+            background-color: #ffffff;
+            transition: 0.3s;
+            &.active {
+                left: 0px;
+                transition: 0.3s;
+            }
+            @include media($lg){
+                display: block
+            }
+            li {
+                padding: 10px 50px 10px 0px;
+                border-bottom: #000000 solid 1px;
+                list-style: none;
+                position: relative;
+                .sub-navigation {
+                    max-height: 0px;
+                    overflow: hidden;
+                    padding-left: 25px;
+                    transition: max-height 0.3s ease-out;
+                    .item {
+                        margin: 0px 0px;
+                        a {
+                            font-size: 14px;
+                        }
+                    }
+                }
+                &.has-child {
+                    span {
+                        display: block;
+                        position: absolute;
+                        top: 14px;
+                        right: 5px;
+                        width: 20px;
+                        height: 20px;
+                        border: #000000 solid;
+                        border-width: 0px 1px 1px 0px;
+                        transform: rotate(45deg);
+                        cursor: pointer;
+                        transition: 0.3s;
+                        &.active {
+                            transform: rotate(225deg);
+                            transition: 0.3s;
+                        }
+                    }
+                }
+                a {
+                    font-size: 18px;
+                    line-height: 32px;
+                    color: #000000;
+                    text-transform: uppercase;
+                    position: relative;
+                }
+            }
+        }
+        .top-mobile-row {
+            display: none;
+            background-color: #285664;
+            padding: 5px 0px;
+            color: #ffffff;
+            margin-bottom: 30px;
+            @include media($lg){
+                display: block;
+            }
+            .columns {
+                display: grid;
+                grid-template-columns: 50% 50%;
+                a {
+                    font-size: 16px;
+                    color: #ffffff;
+                    // text-transform: uppercase;
+                }
+                .column-right {
+                    text-align: right;
+                    text-transform: uppercase;
+                }
+            }
+        }
+    }
+    main {
+        // padding-bottom: 90px;
+    }
+    section {
+        // display: none;
+        position: relative;
+        &.bg-line {
+            &::before {
+                content: '';
+                width: 80%;
+                height: 23px;
+                display: block;
+                position: absolute;
+                top: 0px;
+                right: 0px;
+                background: rgb(0,124,162);
+                background: linear-gradient(90deg, rgba(0,124,162,1) 0%, rgba(0,124,162,1) 77%, rgba(40,86,100,1) 77%, rgba(40,86,100,1) 100%);
+            }
+        }
+        .section-name {
+            display: inline-flex;
+            height: 35px;
+            align-items: center;
+            padding: 0px 24px 0px 8px;
+            font-family: "Lato", serif;
+            font-size: 18px;
+            font-weight: 800;
+            line-height: 22px;
+            color: $color_accent_blue;
+            text-transform: uppercase;
+            background-color: rgba(0, 124, 162, 0.078);
+            border-radius: 4px;
+            position: relative;
+            margin-bottom: 42px;
+            @include media($xl){
+                font-size: 16px;
+                line-height: 110%;
+            }
+            &::after {
+                content: '';
+                width: 96px;
+                height: 2px;
+                background-color: $color_accent_blue;
+                position: absolute;
+                top: calc(50% - 1px);
+                right: -116px;
+            }
+        }
+        .section-title {
+            font-family: "Francois One", serif;
+            // font-family: "Lato", serif;
+            font-size: 48px;
+            font-weight: 700;
+            line-height: 62px;
+            color: $color_almost_black;
+            margin-bottom: 35px;
+            @include media($xl){
+                font-size: 30px;
+                line-height: 110%;
+                margin-bottom: 35px;
+            }
+        }
+        .container {
+            &.bg-line {
+                &::before {
+                    content: '';
+                    width: 80%;
+                    height: 23px;
+                    display: block;
+                    position: absolute;
+                    top: 0px;
+                    right: 15px;
+                    background: rgb(0,124,162);
+                    background: linear-gradient(90deg, rgba(0,124,162,1) 0%, rgba(0,124,162,1) 77%, rgba(40,86,100,1) 77%, rgba(40,86,100,1) 100%);
+                }
+            }
+        }
+        .content {
+            font-family: "Lato", serif;
+            font-size: 20px;
+            font-weight: 500;
+            line-height: 35px; 
+            margin-bottom: 45px;   
+            @include media($lg){
+                font-size: 16px;
+                line-height: 155%;
+            }  
+            a {
+                color: #007ca2;
+                transition: 0.2s;
+                &:hover {
+                    color: #000000;
+                    transition: 0.2s;
+                    text-decoration: underline;
+                }
+            }          
+        }
+        &.home-hero {
+            padding-top: 27px;
+            padding-bottom: 45px;
+            display: block;
+            @include media($xl){
+                padding-bottom: 35px;
+            }
+            @include media($md){
+                padding-top: 0px;
+            }
+            .columns {
+                display: grid;
+                grid-template-columns: 684px 565px;
+                justify-content: space-between;
+                @include media($xxl){
+                    grid-template-columns: 65% 30%;
+                }
+                @include media($md){
+                    grid-template-columns: 100%;
+                }
+                .column-content {
+                    padding-top: 67px;
+                    @include media($xl){
+                        padding-top: 25px;
+                    }
+                    @include media($md){
+                       margin-bottom: 35px;
+                       padding-top: 0px;
+                    }
+                    h1 {
+                        font-family: "Francois One", serif;
+                        font-size: 70px;
+                        font-weight: 400;
+                        line-height: 80px;
+                        margin-bottom: 51px;
+                        @include media($xxl){
+                            font-size: 56px;
+                            line-height: 110%;
+                        }
+                        @include media($xl){
+                            font-size: 38px;
+                            margin-bottom: 25px;
+                        }
+                        @include media($md){
+                            padding-right: 0px;
+                        }
+                        span {
+                            color: $color_accent_blue;
+                        }
+                    }
+                    .description {
+                        font-family: "Inter", serif;
+                        font-size: 24px;
+                        font-weight: 500;
+                        line-height: 40.93px;
+                        width: 600px;
+                        color: #575757;
+                        margin-bottom: 65px;
+                        @include media($xxl){
+                            width: 100%;
+                        }
+                        @include media($xl){
+                            font-size: 16px;
+                            line-height: 140%;
+                            margin-bottom: 35px;
+                        }
+                    }
+                    .primary-btn {
+                        letter-spacing: 0.03em;
+                        padding: 0px 38px;
+                        font-weight: 800;
+                        @include media($xl){
+                            font-size: 14px;
+                        }
+                    }
+                }
+                .column-image {
+                    .image-wrap {
+                        position: relative;
+                        &.image-wrap-bg {
+                            background-color: #95C6D5;
+                            width: 565px;
+                            border-radius: 35px 4px 35px 4px;
+                            padding: 41px 0px 35px;
+                            @include media($xxl){
+                                width: calc(100% - 45px);
+                                margin-left: 45px;
+                            }
+                            @include media($xl){
+                                padding: 25px 0px 25px;
+                                width: calc(100% - 25px);
+                                margin-left: 25px;
+                            }
+                            img {
+                                position: relative;
+                                left: -45px;
+                                @include media($xxl){
+                                    width: 100%;
+                                }
+                                @include media($xl){
+                                    left: -25px;
+                                }
+                            }
+                        }
+                        img {
+                            width: 562px;
+                            height: auto;
+                        }
+                    }
+                }
+            }
+        }
+        &.services {
+            padding-top: 45px;
+            padding-bottom: 45px;
+            display: block;
+            // @include media($xl){
+            //     padding-bottom: 85px;
+            // }
+            @include media($lg){
+                padding-bottom: 25px;
+                padding-top: 25px;
+            }
+            .section-title {
+                font-family: "Francois One", serif;
+                font-weight: 400;
+            }
+            .grid-wrap {
+                display: grid;
+                grid-gap: 70px;
+                grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+                @include media($xl){
+                    grid-gap: 40px;
+                    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+                }
+                @include media($md){
+                    grid-gap: 35px;
+                    
+                }
+                @include media($sm){
+                    grid-template-columns: 100%;
+                }
+            }
+            .img-wrap-bg {
+                position: absolute;
+                width: 100%;
+                height: 100%;
+                top: 0px;
+                left: 0px;
+                img {
+                    position: absolute;
+                    width: 100%;
+                    height: 100%;
+                    object-fit: cover;
+                    object-position: center;
+                }
+            } 
+            .item {
+                display: flex;
+                flex-direction: column;
+                .img-wrap {
+                    width: 80px;
+                    // margin: 0 auto 71px;
+                    margin-bottom: 71px;
+                    margin-left: 60px;
+                    @include media($xl){
+                        // margin: 0 auto 35px;
+                        margin-bottom: 35px;
+                        margin-left: 50px;
+                    }
+                    @include media($sm){
+                        margin: 0 auto 35px;
+                        // margin-bottom: 35px;
+                        // margin-left: 50px;
+                    }
+                    img {
+                        max-width: 100%;
+                    }
+                }
+                .content {
+                    margin-top: auto;
+                    margin-bottom: 0px;
+                    @include media($md){
+                        text-align: center;
+                    }
+                }
+                .name {
+                    font-family: Lato;
+                    font-size: 28px;
+                    font-weight: 700;
+                    line-height: 36px;
+                    color: $color_almost_black;
+                    margin-bottom: 36px;
+                    @include media($lg){
+                        font-size: 18px;
+                        line-height: 130%;
+                        margin-bottom: 15px;
+                    }
+                }
+                .description {
+                    font-size: 20px;
+                    font-weight: 500;
+                    line-height: 27px;
+                    color: $color_almost_black;
+                    margin-bottom: 27px;
+                    @include media($lg){
+                        font-size: 16px;
+                        margin-bottom: 15px;
+                    }
+                }
+                .primary-btn {
+                    font-weight: 400;
+                    text-transform: uppercase;
+                    padding: 0px 48px;
+                    &:hover {
+                        color: #fff;
+                        text-decoration: none;
+                    }
+                }
+            }  
+        }
+        &.duble-columns {
+            padding-top: 45px;
+            padding-bottom: 45px;
+            display: block;
+            @include media($xl){
+                padding-top: 25px;
+                padding-bottom: 25px;
+            }
+            .columns {
+                display: flex;
+                justify-content: space-between;
+                flex-wrap: wrap;
+                .column-content {
+                    width: 710px;
+                    @include media($xxl){
+                        width: 65%;
+                    }
+                    @include media($md){
+                        width: 100%;
+                        margin-bottom: 35px;
+                        order: 2;
+                    }
+                    p {
+                        margin-bottom: 25px;
+                    }
+                    .list-icons {
+                        display: grid;
+                        grid-gap: 25px;
+                        grid-template-columns: 45% 45%;
+                        justify-content: space-between;
+                        margin-bottom: 85px;
+                        @include media($md){
+                            margin-bottom: 35px;
+                        }
+                        .icon-item {
+                            position: relative;
+                            .icon-wrap {
+                                position: absolute;
+                                left: 0px;
+                                width: 40px;
+                                height: 32px;
+                                img {
+                                    max-width: 100%;
+                                    height: auto;
+                                }
+                            }
+                            .name {
+                                padding-left: 72px;
+                                font-family: "Inter", serif;
+                                font-size: 24px;
+                                font-weight: 600;
+                                line-height: 30.73px;
+                                @include media($lg){
+                                    font-size: 16px;
+                                    line-height: 130%;
+                                    padding-left: 50px;
+                                }
+                            }
+                        }
+                    }
+                    ul {
+                        padding-left: 25px;
+                        li {
+                            margin-bottom: 15px;
+                        }
+                    }
+                    blockquote {
+                        font-style: italic;
+                        font-weight: 600;
+                    }
+                }
+                .column-image {
+                    width: 640px;
+                    padding-right: 45px;
+                    @include media($xxl){
+                        width: 30%;
+                    }
+                    @include media($xl){
+                        padding-right: 25px;
+                     }
+                     @include media($md){
+                        width: 100%;
+                        margin-bottom: 35px;
+                        order: 1;
+                    }
+                    .image-wrap {
+                        position: relative;
+                        &.image-wrap-bg {
+                            display: inline-block;
+                            background-color: #95C6D5;
+                            border-radius: 35px 4px 35px 4px;
+                            padding: 41px 0px 35px;
+                            @include media($xl){
+                                padding: 25px 0px 25px;
+                            }
+                            img {
+                                position: relative;
+                                right: -45px;
+                                @include media($xl){
+                                   right: -25px;
+                                }
+                            }
+                        }
+                        img {
+                            max-width: 100%;
+                            height: auto;
+                        }
+                    }
+                }
+            }
+        }
+        &.partners {
+            padding: 37px 0px 34px;
+            background-color: #EEEEEE;
+            margin-top: 60px;
+            margin-bottom: 45px;
+            display: block;
+            @include media($md){
+                margin-top: 25px;
+                margin-bottom: 25px;
+
+            }
+            .section-title {
+                text-align: center;
+                font-size: 48px;
+                font-weight: 700;
+                line-height: 61.45px;
+                color: $color_accent_blue;
+                margin-bottom: 10px;
+                @include media($lg){
+                    font-size: 30px;
+                    line-height: 110%;
+                }
+            }
+            #partners-slider {
+                position: relative;
+                width: 1263px;
+                margin: 0 auto;
+                @include media($xxl){
+                    width: 90%;
+                }
+                .partner-item {
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    height: 262px;
+                    // @include media($xxl){
+                    //     justify-content: center;
+                    // }
+                }
+                .owl-nav {
+                    width: 100%;
+                    height: 75px;
+                    position: absolute;
+                    top: 50%;
+                    transform: translateY(-50%);
+                    .slide-nav {
+                        display: block;
+                        width: 37px;
+                        height: 75px;
+                        background-size: cover;
+                        background-position: center;
+                        background-image: url("../images/slider-arrow.svg");
+                        position: absolute;
+                        top: 0px;
+                        @include media($lg){
+                            width: 15px;
+                            height: 32px;
+                        }
+                        &.right-arrow {
+                            right: -75px;
+                            @include media($lg){
+                                right: -20px;
+                            }
+                        }
+                        &.left-arrow {
+                            left: -75px;
+                            transform: rotate(180deg);
+                            @include media($lg){
+                                left: -20px;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        &.posts {
+            padding-top: 40px;
+            padding-bottom: 40px;
+            display: block;
+            @include media($md){
+                padding-top: 25px;
+                padding-bottom: 25px;
+            }
+            .columns {
+                display: grid;
+                grid-template-columns: 812px 540px;
+                justify-content: space-between;
+                @include media($xxl){
+                    grid-template-columns: 65% 30%;
+                }
+                @include media($md){
+                    grid-template-columns: 100%;
+                }
+            }
+            .sub-title {
+                font-family: "Lato", serif;
+                font-size: 36px;
+                font-weight: 700;
+                line-height: 48px;
+                letter-spacing: -2px;
+                color: $color_almost_black;
+                margin-bottom: 32px;
+                position: relative;
+                @include media($lg){
+                    font-size: 30px;
+                    line-height: 110%;
+                }
+                .view-all {
+                    display: inline-block;
+                    font-family: "Lato", serif;
+                    color: #285664;
+                    text-transform: capitalize;
+                    position: absolute;
+                    top: 50%;
+                    transform: translateY(-50%);
+                    right: 0px;
+                    font-size: 16px;
+                    font-weight: 400;
+                    line-height: 18px;
+                    letter-spacing: 0em;
+                    &::after{
+                        content: '';
+                        display: block;
+                        position: absolute;
+                        width: 0px;
+                        height: 1px;
+                        background-color: #285664;
+                        bottom: -1px;
+                        left: 0px;
+                        transition: 0.2s;
+                    }
+                    &:hover {
+                        &::after {
+                            width: 100%;
+                            transition: 0.2s;
+                        }
+                    }
+                }
+            }
+            .featured-post {
+                padding: 35px 35px 58px 35px;
+                border: 1px solid $color_pale_gray;
+                @include media($lg){
+                    padding: 15px 15px;
+                }
+                @include media($md){
+                    margin-bottom: 35px;
+                }
+                .image-wrap {
+                    width: 100%;
+                    height: 288px;
+                    margin-bottom: 26px;
+                    img {
+                        object-fit: cover;
+                        object-position: center;
+                        width: 100%;
+                        height: 100%;
+                    }
+                }
+                .meta {
+                    font-family: "Lato", serif;
+                    font-size: 14px;
+                    font-weight: 500;
+                    line-height: 20px;
+                    margin-bottom: 16px;
+                    @include media($lg){
+                        font-size: 12px;
+                        margin-bottom: 0px;
+                        line-height: 16px;
+                    }
+                    span {
+                        padding-left: 0px;
+                    }
+                }
+                .title {
+                    font-family: "Lato", serif;
+                    font-size: 28px;
+                    font-weight: 700;
+                    line-height: 40px;
+                    letter-spacing: -1px;
+                    color: $color_almost_black;
+                    margin-bottom: 22px;
+                    @include media($lg){
+                        font-size: 18px;
+                    }
+                    a {
+                        color: $color_almost_black;
+                    }
+                }
+                .primary-btn {
+                    text-transform: capitalize;
+                    font-family: "Lato", serif;
+                    font-size: 18px;
+                    font-weight: 700;
+                    line-height: 24px;;
+                    text-decoration-skip-ink: none;
+                    border-radius: 0px;
+                }
+            }
+            .posts-wrap {
+                .posts-list {
+                    padding: 35px 35px 57px 35px;
+                    background-color: #ffffff;
+                    transition: 0.2s;
+                    margin-bottom: 22px;
+                    @include media($lg){
+                        padding: 15px 0px 15px 0px;
+                    }
+                    @include media($md){
+                        margin-bottom: 0px;
+                    }
+                    &:last-child {
+                        margin-bottom: 0px;
+                    }
+                    &:hover {
+                        background-color: rgba(0, 124, 162, 0.078);
+                        transition: 0.2s;
+                    }
+                    .meta {
+                        font-family: Lato;
+                        font-size: 14px;
+                        font-weight: 500;
+                        line-height: 20px;
+                        margin-bottom: 8px;
+                        @include media($lg){
+                            font-size: 12px;
+                            margin-bottom: 0px;
+                            line-height: 16px;
+                        }
+                        span {
+                            padding-left: 0px;
+                        }
+                    }
+                    .title {
+                        margin-bottom: 16px;
+                        @include media($md){
+                            margin-bottom: 8px;
+                        }
+                        a {
+                            font-family: "Lato", serif;
+                            font-size: 24px;
+                            font-weight: 700;
+                            line-height: 32px;
+                            color: $color_almost_black;
+                            @include media($lg){
+                                font-size: 18px;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        &.content-columns {
+            padding-top: 50px;
+            padding-bottom: 50px;
+            display: block;
+            @include media($md){
+                padding-top: 25px;
+                padding-bottom: 25px;
+            }
+            .container {
+                padding-top: 31px;
+            }
+            .columns {
+                padding: 88px 120px 70px;
+                border-radius: 35px 8px 35px 8px;
+                background-color: rgba(0, 124, 162, 0.078);
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: space-between;
+                @include media($xxl){
+                    padding: 44px 60px 35px;
+                }
+                @include media($xl){
+                    padding: 22px 30px;
+                }
+                .column {
+                    width: 555px;
+                    @include media($xxl){
+                        width: 48%;
+                    }
+                    @include media($lg){
+                        width: 100%;
+                        &:first-child {
+                            margin-bottom: 35px;
+                        }
+                    }
+                    .sub-title {
+                        font-family: "Lato", serif;
+                        font-size: 16px;
+                        font-weight: 600;
+                        line-height: 20px;
+                        letter-spacing: 3px;
+                        color: $color_almost_black;
+                        margin-bottom: 24px;
+                        text-transform: uppercase;
+                        @include media($xl){
+                            font-size: 14px;
+                            line-height: 150%;
+                            letter-spacing: 1px;
+                            margin-bottom: 12px;
+                        }
+                    }
+                    .title {
+                        font-family: "Lato", serif;
+                        font-size: 36px;
+                        font-weight: 700;
+                        line-height: 40px;
+                        color: #1e1e1e;
+                        margin-bottom: 30px;
+                        @include media($xl){
+                            font-size: 18px;
+                            line-height: 150%;
+                            margin-bottom: 15px;
+                        }
+                    }
+                    .content {
+                        font-family: "Lato";
+                        font-size: 16px;
+                        font-weight: 400;
+                        line-height: 28px;
+                        color: #1e1e1e;
+                        margin-bottom: 24px;
+                        @include media($xl){
+                            font-size: 14px;
+                            line-height: 150%;
+                            margin-bottom: 12px;
+                        }
+                    }
+                    .read-more-link {
+                        a {
+                            font-family: "Lato", serif;
+                            font-size: 18px;
+                            font-weight: 700;
+                            line-height: 32px;
+                            color: $color_accent_blue;
+                            @include media($xl){
+                                font-size: 14px;
+                                line-height: 150%;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        &.testimonials {
+            padding-top: 36px;
+            padding-bottom: 30px;
+            display: block;
+            .content {
+                width: 680px;
+                margin-bottom: 106px;
+                @include media($xl){
+                    width: 100%;
+                    margin-bottom: 35px;
+                }
+            }
+            #testimonials-slider {
+                text-align: center;
+            }
+        }
+        &.sign-up {
+            padding-top: 50px;
+            padding-bottom: 50px;
+            display: block;
+            @include media($xl){
+                padding-top: 25px;
+                padding-bottom: 25px;
+            }
+            .columns {
+                padding: 70px 65px 68px 75px;
+                border-radius: 35px 8px 35px 8px;
+                background-color: rgba(0, 124, 162, 0.078);
+                display: flex;
+                justify-content: space-between;
+                @include media($xxl){
+                    padding: 35px 30px 35px 30px;
+                }
+            }
+            .column-left {
+                width: 740px;
+                @include media($xl){
+                    width: 65%;
+                }
+                @include media($lg){
+                    width: 100%;
+                }
+            }
+            .column-right {
+                width: 466px;
+                @include media($xl){
+                    width: 30%;
+                }
+                @include media($lg){
+                    display: none;
+                }
+                .image-wrap {
+                    border-radius: 35px 4px 35px 4px;
+                    overflow: hidden;
+                    img {
+                        object-fit: cover;
+                        object-position: center;
+                        max-width: 100%;
+                        width: 100%;
+                        height: auto;
+                    }
+                }
+            }
+            .content {
+                font-family: "Lato", serif;
+                font-size: 20px;
+                font-weight: 500;
+                line-height: 24px;
+                @include media($lg){
+                    margin-bottom: 0px;
+                    font-size: 14px;
+                }
+                a {
+                    color: $color_accent_blue;
+                }
+            }
+            .section-description {
+                font-family: "Lato", serif;
+                font-size: 20px;
+                font-weight: 400;
+                line-height: 24px;
+                margin-bottom: 25px;
+                @include media($lg){
+                    margin-bottom: 0px;
+                    font-size: 14px;
+                }
+            }
+        }
+        &.featured-post {
+            // margin-top: 54px;
+            display: block;
+            .container {
+                padding-top: 23px;
+            }
+            .columns {
+                padding: 40px 80px 70px;
+                background-color: rgba(0, 124, 162, 0.078);
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: space-between;
+                @include media($xl){
+                    padding: 20px 20px 20px;
+                }
+            }
+            .column-left {
+                width: 624px;
+                @include media($xxl){
+                    width: 65%;
+                }
+                @include media($md){
+                    width: 100%;
+                    order: 2;
+                }
+            }
+            .column-right {
+                width: 515px;
+                display: flex;
+                align-items: center;
+                @include media($xxl){
+                    width: 30%;
+                }
+                @include media($md){
+                    width: 100%;
+                    order: 1;
+                }
+            }
+            .title {
+                font-family: "Francois One", serif;
+                font-size: 60px;
+                line-height: 72px;
+                font-weight: 400;
+                margin-bottom: 33px;
+                padding-right: 0px;
+                @include media($xl){
+                    font-size: 38px;
+                    line-height: 150%;
+                    margin-bottom: 20px;
+                }
+            }
+            .label {
+                font-family: "Lato", serif;
+                font-size: 16px;
+                line-height: 20px;
+                letter-spacing: 3px;
+                text-transform: uppercase;
+                margin-bottom: 12px;
+                @include media($xl){
+                    font-size: 14px;
+                    line-height: 150%;
+                    letter-spacing: 1px;
+                }
+            }
+            .meta {
+                font-family: "Lato", serif;
+                font-size: 14px;
+                line-height: 20px;
+                margin-bottom: 41px;
+                @include media($lg){
+                    margin-bottom: 20px;
+                }
+                span {
+                    color: $color_accent_blue;
+                    padding-left: 0px;
+                    // &::before {
+                    //     content: none;
+                    // }
+                }
+            }
+            .excerpt {
+                font-size: 16px;
+                line-height: 28px;
+                color: #6D6E76;
+                margin-bottom: 45px;
+                @include media($lg){
+                    margin-bottom: 20px;
+                }
+            }
+            .primary-btn {
+                border-radius: 0px;
+                text-transform: capitalize;
+            }
+            .image-wrap {
+                width: 100%;
+                img {
+                    object-fit: cover;
+                    object-position: center;
+                    max-width: 100%;
+                }
+            }
+        }
+        &.posts-grid {
+            padding-top: 34px;
+            padding-bottom: 30px;
+            display: block;
+            @include media($lg){
+                padding-top: 30px;
+                padding-bottom: 30px;
+            }
+            .section-title {
+                padding-bottom: 32px;
+                border-bottom: 1px solid #6D6E76;
+            }
+            .posts-wrap {
+                padding-top: 64px;
+                padding-bottom: 103px;
+                @include media($lg){
+                    padding-top: 0px;
+                    padding-bottom: 35px;
+                }
+                .columns {
+                    display: flex;
+                    flex-wrap: wrap;
+                    align-items: center;
+                    .column-left {
+                        width: 490px;
+                        @include media($xl){
+                            width: 30%;
+                        }
+                        @include media($sm){
+                            width: 100%;
+                            margin-bottom: 15px;
+                        }
+                        a {
+                            margin: 0px;
+                        }
+                    }
+                    .column-right {
+                        width: 624px;
+                        margin-left: 32px;
+                        @include media($xl){
+                            width: 65%;
+                            margin-left: 20px;
+                        }
+                        @include media($sm){
+                            width: 100%;
+                            margin-left: 0px;
+                        }
+                    }
+                }
+                .post-item {
+                    margin-bottom: 64px;
+                    @include media($xl){
+                        margin-bottom: 32px;
+                    }
+                    &:last-child {
+                        margin-bottom: 0px;
+                    }
+                }
+                .image-wrap {
+                    width: 100%;
+                    height: 318px;
+                    overflow: hidden;
+                    @include media($xl){
+                       height: auto;
+                    }
+                    img {
+                        object-fit: cover;
+                        object-position: center;
+                        max-width: 100%;
+                        max-height: 100%;
+                    }
+                }
+                .label {
+                    font-size: 16px;
+                    line-height: 20px;
+                    color: $color_accent_blue;
+                    margin-bottom: 20px;
+                    @include media($md){
+                        font-size: 12px;
+                        line-height: 16px;
+                        margin-bottom: 10px;
+                    }
+                }
+                a {
+                    display: block;
+                    font-size: 36px;
+                    line-height: 48px;
+                    letter-spacing: -2px;
+                    margin-bottom: 16px;
+                    color: $color_almost_black;
+                    @include media($md){
+                        font-size: 16px;
+                        line-height: 18px;
+                        letter-spacing: 0px;
+                    }
+                    @include media($sm){
+                        font-size: 24px;
+                        line-height: 28px;
+                    }
+                }
+                .except {
+                    font-size: 16px;
+                    line-height: 28px;
+                    color: #6D6E76;
+                    @include media($md){
+                        font-size: 14px;
+                        line-height: 18px;
+                    }
+                }
+            }
+            .pagination {
+                display: flex;
+                justify-content: center;
+                span {
+                    display: inline-flex;
+                    align-items: center;
+                    justify-content: center;
+                    width: 45px;
+                    height: 45px;
+                    border: solid 3px #E7E7E7;
+                    border-radius: 6px;
+                    color: $color_almost_black;
+                    font-size: 22px;
+                    line-height: 146%;
+                    cursor: pointer;
+                    transition: 0.2s;
+                    margin: 0px 7px;
+                    @include media($lg){
+                        width: 35px;
+                        height: 35px;
+                        font-size: 14px;
+                        margin: 0px 4px;
+                    }
+                    a {
+                        color: $color_almost_black;
+                    }
+                    &.active {
+                        background-color: $color_accent_blue;
+                        a {
+                            color: #ffffff;
+                        }
+                    }
+                    &:hover {
+                        background-color: $color_accent_blue;
+                        transition: 0.2s;
+                        a {
+                            color: #ffffff;
+                            transition: 0.2s;
+                        }
+                    }
+                }
+            }
+        }
+        &.recommended-posts {
+            padding-top: 25px;
+            display: block;
+            .sub-title {
+                font-size: 36px;
+                line-height: 48px;
+                letter-spacing: -2px;    
+                margin-bottom: 64px;
+            }
+            .columns {
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: space-between;
+                padding-bottom: 64px;
+                border-bottom: 1px solid #c7d2d8;
+                &.justify-content-left {
+                    justify-content: left;
+                    @include media($lg){
+                        justify-content: space-between;
+                    }
+                    .column {
+                        margin-right: 50px;
+                        &:last-child {
+                            margin-right: 0px;
+                        }
+                        @include media($lg){
+                            margin-right: 0px;
+                            &:last-child {
+                                width: 48%;
+                                margin-top: 0px;
+                            }
+                        }
+                        @include media($md){
+                            &:last-child {
+                                width: 100%;
+                            }
+                        }
+                    }
+                }
+                @include media($md){
+                    padding-bottom: 0px;
+                }
+                .column {
+                    width: 405px;
+                    @include media($xxl){
+                        width: 32%;
+                    }
+                    @include media($lg){
+                        width: 48%;
+                        &:last-child {
+                            width: 100%;
+                            margin-top: 35px;
+                        }
+                    }
+                    @include media($md){
+                        width: 100%;
+                        margin-bottom: 35px;
+                    }
+                    .header {
+                        margin-bottom: 16px;
+                        .image-wrap {
+                            width: 100%;
+                            height: 318px;
+                            margin-bottom: 32px;
+                            @include media($xl){
+                                height: 250px;
+                                margin-bottom: 20px;
+                            }
+                            img {
+                                object-fit: cover;
+                                object-position: center;
+                                max-width: 100%;
+                                max-height: 100%;
+                                height: 100%;
+                                width: 100%;
+                            }
+                        }
+                        .meta {
+                            margin-bottom: 16px;
+                            span {
+                                font-size: 14px;
+                                line-height: 20px;
+                                font-family: "Inter", serif;
+                                padding-left: 0px;
+                                @include media($md){
+                                    font-size: 12px;
+                                    line-height: 16px;
+                                }
+                            }
+                        }
+                    }
+                    .body {
+                        a {
+                            font-size: 28px;
+                            line-height: 40px;
+                            font-weight: 600;
+                            letter-spacing: -1px;
+                            display: block;
+                            margin-bottom: 16px;
+                            color: $color_almost_black;
+                            @include media($md){
+                                font-size: 18px;
+                                line-height: 26px;
+                                letter-spacing: 0px;
+                            }
+                        }
+                        .excerpt {
+                            font-size: 16px;
+                            line-height: 28px;
+                            font-weight: 400;
+                            @include media($md){
+                                font-size: 14px;
+                                line-height: 18px;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        &.page-content-wrap {
+            padding-top: 23px;
+            display: block;
+            .page-hero {
+                padding: 40px 80px 70px;
+                background-color: rgba(0, 124, 162, 0.078);
+                h1 {
+                    font-family: "Francois One", serif;
+                    font-size: 60px;
+                    line-height: 100%;
+                    font-weight: 400;
+                    color: $color_almost_black;
+                    margin-bottom: 50px;
+                    @include media($lg){
+                        font-size: 36px;
+                        line-height: 48px;
+                        margin-bottom: 25px;
+                    }
+                }
+                h2 {
+                    font-family: "Lato", serif;
+                    font-size: 56px;
+                    font-weight: 600;
+                    color: $color_almost_black;
+                    margin-bottom: 40px;
+                    @include media($lg){
+                        font-size: 28px;
+                        line-height: 36px;
+                        margin-bottom: 25px;
+                    }
+                }
+                .description {
+                    font-family: "Lato", serif;
+                    font-size: 32px;
+                    line-height: 48px;
+                    font-weight: 600;
+                    color: $color_almost_black;
+                    margin-bottom: 40px;
+                    @include media($lg){
+                        font-size: 18px;
+                        line-height: 26px;
+                        margin-bottom: 2px;
+                    }
+                }
+                .primary-btn {
+                    height: 76px;
+                    padding: 0px 50px;
+                    text-transform: uppercase;
+                    @include media($lg){
+                        height: 35px;
+                    }
+                }
+            }
+            .content {
+                padding: 35px 0px 0px;
+                margin-bottom: 0px;
+                p {
+                    font-size: 16px;
+                    line-height: 28px;
+                    margin-bottom: 34px;
+                    @include media($lg){
+                        font-size: 14px;
+                        line-height: 24px;
+                    }
+                }
+                h2 {
+                    font-size: 48px;
+                    line-height: 64px;
+                    letter-spacing: -2px;
+                    font-weight: 600;
+                    margin-bottom: 34px;
+                    @include media($lg){
+                        font-size: 28px;
+                        line-height: 36px;
+                        margin-bottom: 25px;
+                    }
+                }
+                h3 {
+                    font-size: 36px;
+                    line-height: 48px;
+                    letter-spacing: -2px;
+                    font-weight: 600;
+                    margin-bottom: 34px;
+                    @include media($lg){
+                        font-size: 18px;
+                        line-height: 24px;
+                        letter-spacing: 0px;
+                        margin-bottom: 25px;
+                    }
+                }
+                ol,
+                ul {
+                    padding-left: 20px;
+                }
+            }
+        }
+        &.page-hero {
+            display: block;
+            .container {
+                padding-top: 23px;
+            }
+            .hero-wrap {
+                padding: 40px 380px 70px 80px;
+                background-color: rgba(0, 124, 162, 0.078);
+                @include media($xxl){
+                    padding: 40px 80px 70px 80px;
+                }
+                @include media($xl){
+                    padding: 25px 25px;
+                }
+                h1 {
+                    font-family: "Francois One", serif;
+                    font-size: 60px;
+                    line-height: 110%;
+                    font-weight: 400;
+                    color: $color_almost_black;
+                    margin-bottom: 0px;
+                    @include media($xl){
+                        font-size: 38px;
+                    }
+                }
+                h2 {
+                    font-family: "Lato", serif;
+                    font-size: 56px;
+                    line-height: 110%;
+                    font-weight: 600;
+                    color: $color_almost_black;
+                    margin-top: 50px;
+                    @include media($xl){
+                        font-size: 30px;
+                        margin-top: 20px;
+                    }
+                }
+                .description {
+                    font-family: "Lato", serif;
+                    font-size: 32px;
+                    line-height: 48px;
+                    font-weight: 600;
+                    color: $color_almost_black;
+                    margin-top: 40px;
+                    @include media($xl){
+                        font-size: 18px;
+                        line-height: 150%;
+                    }
+                }
+                .primary-btn {
+                    height: 76px;
+                    padding: 0px 50px;
+                    text-transform: uppercase;
+                    margin-top: 40px;
+                    @include media($xl){
+                        height: 40px;
+                        padding: 0px 25px;
+                    }
+                }
+            }
+        }
+        &.content-column {
+            padding-top: 32px;
+            .content {
+                padding: 100px 75px 75px;
+                border-radius: 35px 0px 35px 0px;
+                border: #285664 1px solid;
+                font-size: 24px;
+                line-height: 32px;
+                @include media($xxl){
+                    padding: 50px 35px 35px;
+                }
+                @include media($lg){
+                    padding: 25px 25px;
+                    font-size: 16px;
+                    line-height: 22px;
+                }
+                ul {
+                    padding-left: 25px;
+                    margin-bottom: 24px;
+                    li {
+                        margin-bottom: 15px;
+                        &:last-child {
+                            margin-bottom: 0px;
+                        }
+                    }
+                }
+            }
+        }
+        &.page-404 {
+            text-align: center;
+            padding: 100px 0px;
+            h1 {
+                font-family: "Francois One", serif;
+                font-size: 180px;
+                font-weight: 700;
+                color: $color_almost_black;
+                margin-bottom: 34px;
+                line-height: 120%;
+            }
+            .description {
+                font-size: 28px;
+                line-height: 36px;
+                margin-bottom: 39px;
+            }
+        }
+        &.site-map-columns {
+            padding-top: 100px;
+            padding-bottom: 50px;
+            display: block;
+            @include media($md){
+                padding-top: 25px;
+                padding-bottom: 25px;
+            }
+            .columns {
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: space-between;
+                @include media($xxl){
+                    padding: 44px 60px 35px;
+                }
+                @include media($xl){
+                    padding: 22px 30px;
+                }
+                .column {
+                    width: 48%;
+                    @include media($xxl){
+                        width: 45%;
+                    }
+                    @include media($md){
+                        width: 100%;
+                    }
+                    .sub-title {
+                        font-family: "Lato", serif;
+                        font-size: 18px;
+                        font-weight: 600;
+                        line-height: 20px;
+                        letter-spacing: 1px;
+                        color: $color_almost_black;
+                        padding-left: 15px;
+                        margin: 12px 0px;
+                        text-transform: uppercase;
+                        @include media($xl){
+                            font-size: 14px;
+                            line-height: 150%;
+                            letter-spacing: 1px;
+                            margin-bottom: 12px;
+                        }
+                    }
+                    .title {
+                        font-family: "Lato", serif;
+                        font-size: 46px;
+                        font-weight: 700;
+                        line-height: 40px;
+                        color: #1e1e1e;
+                        margin: 30px 0px;
+                        @include media($xl){
+                            font-size: 18px;
+                            line-height: 150%;
+                            margin-bottom: 15px;
+                        }
+                    }
+                    .content-type-wrap {
+                        border-bottom: #000000 solid 1px;
+                        padding-bottom: 30px;
+                    }
+                    a {
+                        font-family: "Lato", serif;
+                        font-size: 18px;
+                        font-weight: 700;
+                        line-height: 32px;
+                        color: $color_accent_blue;
+                        display: inline-block;
+                        padding-left: 15px;
+                        transition: 0.2s;
+                        &:hover {
+                            color: #000000;
+                            transition: 0.2s;
+                        }
+                        @include media($xl){
+                            font-size: 14px;
+                            line-height: 150%;
+                        }
+                    }
+                }
+            }
+        }
+    }
+    article {
+        // padding-top: 25px;
+        // width: 1280px;
+        // margin: 0 auto;
+        h1 {
+            font-family: "Francois One", serif;
+            font-size: 60px;
+            font-weight: 700;
+            color: $color_almost_black;
+            margin-bottom: 64px;
+            line-height: 120%;
+            // padding-right: 150px;
+            @include media($xl){
+                padding-right: 0px;
+            }
+            @include media($lg){
+                font-size: 38px;
+                padding-right: 0px;
+                margin-bottom: 30px;
+            }
+        }
+        .meta {
+            margin-bottom: 83px;
+            @include media($lg){
+                margin-bottom: 30px;
+            }
+            span {
+                display: inline-flex;
+                height: 24px;
+                align-items: center;
+                padding-left: 33px;
+                font-size: 18px;
+                position: relative;
+                @include media($lg){
+                    font-size: 12px;
+                }
+                &::before {
+                    content: '';
+                    display: block;
+                    width: 24px;
+                    height: 24px;
+                    background-position: center;
+                    position: absolute;
+                    top: 0px;
+                    left: 0px;
+                }
+                &.date {
+                    margin-right: 30px;
+                    &::before {
+                        background-image: url(../images/calendar-solid-.svg);
+                    }
+                }
+                &.time {
+                    &::before {
+                        background-image: url(../images/clock-solid.svg);
+                    }
+                }
+            }
+        }
+        .post-hero {
+            margin-bottom: 51px;
+            .image-wrap {
+                width: 100%;
+                height: 582px;
+                overflow: hidden;
+                @include media($xl){
+                    height: 350px;
+                }
+            }
+            img {
+                object-fit: cover;
+                object-position: center;
+                width: 100%;
+                height: 100%;
+            }
+        }
+        .content-entry {
+            width: 843px;
+            margin: 0px auto;
+            @include media($lg){
+                width: 100%;
+            }
+            h2 {
+                font-size: 56px;
+                line-height: 84px;
+                font-weight: 600;
+                margin-bottom: 39px;
+                @include media($lg){
+                    font-size: 28px;
+                    line-height: 36px;
+                    margin-bottom: 25px;
+                }
+            }
+            h3 {
+                font-size: 46px;
+                line-height: 69px;
+                font-weight: 600;
+                margin-bottom: 39px;
+                @include media($lg){
+                    font-size: 24px;
+                    line-height: 26px;
+                    margin-bottom: 25px;
+                }
+            }
+            h4 {
+                font-size: 38px;
+                line-height: 57px;
+                font-weight: 600;
+                margin-bottom: 39px;
+                @include media($lg){
+                    font-size: 18px;
+                    line-height: 24px;
+                    margin-bottom: 25px;
+                }
+            }
+            h5 {
+                font-size: 30px;
+                line-height: 46px;
+                font-weight: 600;
+                margin-bottom: 39px;
+                @include media($lg){
+                    font-size: 16px;
+                    line-height: 22px;
+                    margin-bottom: 25px;
+                }
+            }
+            p {
+                margin-bottom: 39px;
+                font-size: 18px;
+                line-height: 27px;
+                @include media($lg){
+                    font-size: 14px;
+                    line-height: 18px;
+                    margin-bottom: 25px;
+                }
+            }
+            ul,
+            ol {
+                margin-bottom: 39px;
+                font-size: 18px;
+                line-height: 27px;
+                padding-left: 15px;
+                li {
+                    margin-bottom: 15px;
+                    &:last-child {
+                        margin-bottom: 0px;
+                    }
+                }
+                @include media($lg){
+                    font-size: 14px;
+                    line-height: 18px;
+                    margin-bottom: 25px;
+                }
+            }
+            strong {
+                font-weight: 600;
+            }
+            a {
+                color: #007CA2;
+                transition: 0.2s;
+                &:hover {
+                    text-decoration: underline;
+                    transition: 0.2s;
+                }
+            }
+            img {
+                display: block;
+                max-width: 100%;
+                &.alignleft {
+                    float: left;
+                    margin: 25px 25px 25px 0px;
+                    @include media($md){
+                        width: 100%;
+                        float: none;
+                        margin: 10px auto;
+                    }
+                }
+                &.alignright {
+                    float: right;
+                    margin: 25px 0px 25px 25px;
+                    @include media($md){
+                        width: 100%;
+                        float: none;
+                        margin: 10px auto;
+                    }
+                }
+            }
+        }
+    }
+    footer {
+        background-color: $color_dark_teal;
+        padding-bottom: 73px;
+        @include media($xl){
+            padding-bottom: 20px;
+        }
+        .top-row {
+            padding-top: 94px;
+            padding-bottom: 43px;
+            border-bottom: 2px solid #E1E1E1;
+            @include media($xl){
+                padding-top: 30px;
+                padding-bottom: 0px;
+            }
+            .columns {
+                display: grid;
+                justify-content: space-between;
+                grid-template-columns: 430px 800px;
+                @include media($xxl){
+                    grid-template-columns: 400px 700px;
+                }
+                @include media($xl){
+                    grid-template-columns: 200px 700px;
+                }
+                @include media($lg){
+                    grid-template-columns: 100%;
+                }
+                .column-left {
+                    .logo-wrap {
+                        width: 300px;
+                        margin-bottom: 26px;
+                        @include media($xxl){
+                            width: 200px;
+                        }
+                        @include media($md){
+                            width: 150px;
+                        }
+                        img {
+                            max-width: 100%;
+                            width: 100%;
+                        }
+                    }
+                    .description {
+                        font-size: 20px;
+                        font-weight: 500;
+                        line-height: 35px;
+                        color: #F3F3F3;
+                        margin-bottom: 42px;
+                        @include media($xl){
+                            font-size: 14px;
+                            line-height: 145%;
+                        }
+                    }
+                    .social-links {
+                        display: flex;
+                        flex-wrap: wrap;
+                        justify-content: space-between;
+                        @include media($lg){
+                            padding-bottom: 25px;
+                            margin-bottom: 25px;
+                            border-bottom: 2px solid #E1E1E1;
+                        }
+                        .social  {
+                            @include media($xxl){
+                                margin-bottom: 15px;
+                            }
+                            a {
+                                position: relative;
+                                padding-left: 30px;
+                                color: #ffffff;
+                                font-size: 18px;
+                                line-height: 22px;
+                                font-family: "Inter", serif;
+                                @include media($md){
+                                    font-size: 16px;
+                                    padding-left: 20px;
+                                }
+                            }
+                            .icon-wrap {
+                                position: absolute;
+                                width: 20px;
+                                left: 0px;
+                                @include media($md){
+                                    width: 15px;
+                                    top: -2px;
+                                    svg {
+                                        width: 100%;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+                .column-right {
+                    .navigation-columns {
+                        display: grid;
+                        grid-template-columns: 30% 30% 30%;
+                        justify-content: space-between;
+                        @include media($sm){
+                            grid-template-columns: 40% 40%;
+                        } 
+                        .navigation-column {
+                            @include media($sm){
+                                margin-bottom: 25px;
+                            }
+                            &:last-child {
+                                @include media($sm){
+                                    grid-column: 1 / -1;
+                                }
+                            }
+                        }
+                        .title {
+                            font-family: "Lato", serif;
+                            text-transform: capitalize;
+                            font-size: 26px;
+                            font-weight: 700;
+                            line-height: 34px; 
+                            color: #ffffff;
+                            margin-bottom: 22px;    
+                            @include media($md){
+                                font-size: 18px;
+                            }                       
+                        }
+                        li {
+                            list-style: none;
+                            margin-bottom: 20px;
+                            @include media($md){
+                                margin-bottom: 10px;
+                            } 
+                            &:last-child {
+                                margin-bottom: 0px;
+                            }
+                            a {
+                                color: #E7E7E7;
+                                font-family: "Lato", serif;
+                                font-size: 22px;
+                                font-weight: 500;
+                                line-height: 28.16px;
+                                position: relative;
+                                @include media($xxl){
+                                    font-size: 18px;
+                                }
+                                @include media($md){
+                                    font-size: 16px;
+                                } 
+                                &::before {
+                                    content: '';
+                                    width: 0px;
+                                    height: 2px;
+                                    position: absolute;
+                                    left: 0px;
+                                    bottom: -2px;
+                                    background-color: #E7E7E7;
+                                    transition: 0.2s
+                                }
+                                &:hover {
+                                    &::before {
+                                        width: 100%;
+                                        transition: 0,2s;
+                                    }
+                                }
+
+                            }
+                            span {
+                                display: block;
+                                color: #E7E7E7;
+                                font-family: "Lato", serif;
+                                font-size: 22px;
+                                font-weight: 500;
+                                line-height: 28.16px;
+                                @include media($md){
+                                    font-size: 18px;
+                                } 
+                            }
+                            p {
+                                color: #E7E7E7;
+                                font-family: "Lato", serif;
+                                font-size:18px;
+                                font-weight: 500;
+                                line-height: 28.16px;
+                                position: relative;
+                                padding-bottom: 10px;
+                                margin-top: 10px;
+                                @include media($xxl){
+                                    font-size: 18px;
+                                }
+                                @include media($md){
+                                    font-size: 16px;
+                                } 
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        .bottom-row {
+            padding-top: 24px;
+            .bottom-navigation {
+                text-align: right;
+                @include media($md){
+                    text-align: center;
+                }
+                li {
+                    display: inline-block;
+                    margin-left: 50px;
+                    @include media($sm){
+                        margin: 0px 10px;
+                    }
+                    &:first-child {
+                        margin-left: 0px;
+                    }
+                    a {
+                        color: #E7E7E7;
+                        font-family: "Lato", serif;
+                        font-size: 20px;
+                        font-weight: 500;
+                        line-height: 24px;
+                        position: relative;
+                        @include media($xxl){
+                            font-size: 18px;
+                        }
+                        @include media($md){
+                            font-size: 16px;
+                        }
+                        &::before {
+                            content: '';
+                            width: 0px;
+                            height: 2px;
+                            position: absolute;
+                            left: 0px;
+                            bottom: -2px;
+                            background-color: #E7E7E7;
+                            transition: 0.2s
+                        }
+                        &:hover {
+                            &::before {
+                                width: 100%;
+                                transition: 0,2s;
+                            }
+                        }
+                    }   
+                }
+            }
+        }
+    }
+    strong {
+        font-weight: 600;
+    }
+    .form-wrap {
+        margin-bottom: 42px;
+        @include media($lg){
+            margin-bottom: 20px;
+        }
+        form {
+            .fields-wrap {
+                display: flex;
+                justify-content: space-between;
+                flex-wrap: wrap;
+                margin-bottom: 20px;
+                @include media($lg){
+                    margin-top: 15px;
+                }
+                @include media($sm){
+                    margin-top: 15px;
+                }
+                .input-field {
+                    width: calc(50% - 10px);
+                    height: 72px;
+                    @include media($xl){
+                        height: 45px;
+                    }
+                    @include media($sm){
+                        width: 100%;
+                        margin-bottom: 15px;
+                    }
+                    p {
+                        height: 100%;
+                    }
+                }
+            }
+            .wpcf7-response-output {
+                margin: 35px 0px 25px;
+            }
+            .submit-wrap {
+                height: 72px;
+                @include media($xl){
+                    height: 45px;
+                }
+            }
+            input[type=email],
+            input[type=text] {
+                width: 100%;
+                height: 100%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                padding: 0px 35px;
+                font-family: "Lato", serif;
+                font-size: 20px;
+                font-weight: 600;
+                line-height: 29.3px;
+                border-radius: 4px;
+                border: transparent;
+                @include media($xxl){
+                    width: 100%;
+                }
+                @include media($xl){
+                    font-size: 16px;
+                    line-height: 24px;
+                    padding: 0px 25px;
+                }
+                @include media($lg){
+                    padding: 0px 10px;
+                }
+            }
+            input[type=submit] {
+                width: 100%;
+                height: 100%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                border-radius: 4px;
+                background-color: $color_accent_blue;
+                font-family: "Lato", serif;
+                font-size: 18px;
+                font-weight: 600;
+                line-height: 29.3px;
+                color: #ffffff;
+                border: transparent;
+                text-transform: uppercase;
+                cursor: pointer;
+                @include media($xxl){
+                    width: 100%;
+                }
+                @include media($xl){
+                    font-size: 16px;
+                    line-height: 24px;
+                }
+            }
+        }
+    }
+}
+
+.contacts-form form {
+    position: relative;
+} 
+.contacts-form .address-card {
+    display: block;
+    position: relative;
+    bottom: 0px;
+    right: 0px;
+    height: 144px;
+    text-align: center;
+    margin-bottom: 0px;
+    margin-top: 42px;
+}
+.contacts-form .address-card span {
+    font-size: 14px;
+}
+
+@media (max-width: 1200px) {
+    .contacts-form .address-card {
+        width: 100%;
+    }
+    .contacts-form .address-card span {
+        line-height: 20px;
+    }    
+}
+@media (max-width: 767px) {
+    .contacts-form .address-card {
+        position: static;
+        margin: 0 auto;
+        width: 100%;
+        height: auto;
+        // display: none;        
+    }    
+}
+
+.contacts-form{
+    margin-top: 30px;
+    width: 750px;
+    margin: 30px auto 0px;
+    @media (max-width: 767px) {
+        width: 100%;
+    }
+}
+.contacts-form label{
+    display: block;
+}
+.contacts-form p{
+    margin-bottom: 10px;
+}
+.contacts-form input[type=text],
+.contacts-form input[type=email],
+.contacts-form select,
+.contacts-form textarea{
+    width: 100%;
+    color: #919798;
+    max-width: 100%;
+    box-shadow: inset 0 0 0 1px #e3e2e7;
+    min-height: 49px;
+    padding: 10px 22px 13px;
+    border: 1px solid #f6f6f6;
+    line-height: 1.5;
+    -webkit-transition: .3s;
+    -o-transition: .3s;
+    transition: .3s;
+    border-radius: 0;
+}
+.contacts-form textarea{
+    height: 145px;
+}
+.contacts-form .green-btn{
+    font-weight: 700;
+    padding: 10px 30px;
+    margin-left: 0;
+    -webkit-transition: .3s;
+    -o-transition: .3s;
+    transition: .3s;
+    cursor: pointer;
+    margin-top: 20px;
+}
+.contacts-form .wpcf7-response-output {
+	position: absolute;
+    margin-top: 4px;
+}
+@media (max-width: 767px) {
+    .contacts-form .wpcf7-response-output {
+        margin-top: 9px;
+        font-size: 14px;
+        width: 100%;
+        margin-left: 0px;
+        margin-right: 0px;
+        line-height: 16px;
+        text-align: center;
+    }    
+}
+.address-card {
+    display: flex;
+    display: -webkit-box;
+    display: -webkit-flex;
+    display: -ms-flexbox;
+
+        flex-direction: column;
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+    -webkit-flex-direction: column;
+    -ms-flex-direction: column;
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+    -webkit-flex-direction: column;
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+    -webkit-flex-direction: column;
+    -ms-flex-direction: column;
+    -ms-flex-direction: column;
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+    -webkit-flex-direction: column;
+    -ms-flex-direction: column;
+
+    justify-content: center;
+    -webkit-box-pack: center;
+    -webkit-justify-content: center;
+    -ms-flex-pack: center;  
+
+    -webkit-box-align: center;
+    -webkit-align-items: center;
+    -ms-flex-align: center;
+    align-items: center;
+    position: relative;
+    padding: 20px 30px;
+    height:  220px;
+    width: 100%;
+    background: #fff;
+    z-index: 25;
+    -webkit-box-shadow: 0px 2px 12px rgba(136, 136, 136, 0.26);
+    box-shadow: 0px 2px 12px rgba(136, 136, 136, 0.26);
+    border-bottom: 8px solid #007ca2; 
+        
+    display: none; 
+    a {
+        color: #007CA2;
+    }      
+}
+.address-map-wrap {
+    -webkit-box-shadow: 0px -2px 12px rgba(136, 136, 136, 0.26);
+    box-shadow: 0px -2px 12px rgba(136, 136, 136, 0.26);
+}
+
+.address-card__item {
+    display: block;
+    font-size: 18px;
+    font-weight: 500;
+
+}
+.address-item-bold {
+    font-weight: 800;
+}
+.form-columns-wrap {
+    display: flex;
+    flex-wrap: wrap;
+
+}
+.form-columns-wrap .form-col {
+    width: 50%;
+    @media (max-width: 767px) {
+        width: 100%;
+    }
+}
+
+.form-columns-wrap .form-col:first-child {
+    padding-right: 15px;
+    @media (max-width: 767px) {
+        padding-right: 0px;
+    }
+}
+.form-columns-wrap .form-col:last-child {
+    padding-left: 15px;
+    @media (max-width: 767px) {
+        padding-left: 0px;
+    }
+}

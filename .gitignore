@@ -1,0 +1,36 @@
+# WordPress Core
+wp-admin/
+wp-includes/
+index.php
+wp-activate.php
+wp-blog-header.php
+wp-comments-post.php
+wp-cron.php
+wp-links-opml.php
+wp-load.php
+wp-mail.php
+wp-settings.php
+wp-signup.php
+wp-trackback.php
+xmlrpc.php
+
+# Sensitive Files
+wp-config.php
+
+# Uploads
+wp-content/uploads/
+
+# Cache and Logs
+wp-content/cache/
+debug.log
+
+# IDE/OS Specific Files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.log
+*.bak
+*.tmp
+
+node_modules
